@@ -1,0 +1,15 @@
+{
+  "name": "tierline",
+  "version": "0.1.0",
+  "description": "Prototype AI service desk: tickets move through intake, triage, resolver and review, with a person signing off on privileged actions.",
+  "license": "MIT",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "start:claude": "node server.js --engine claude",
+    "seed:demo": "node scripts/seed-demo.js",
+    "demo": "node scripts/seed-demo.js && node server.js --engine demo --data data/demo-tickets.json",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=22" }
+}

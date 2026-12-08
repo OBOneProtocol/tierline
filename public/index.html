@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tierline</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <strong class="brand">Tierline</strong>
+  <span class="muted">AI service desk prototype</span>
+  <span id="engine" class="pill"></span>
+  <label class="admin" id="adminWrap"><input type="checkbox" id="admin"> Admin</label>
+</header>
+
+<div id="demoBanner" class="demo-banner" hidden>Demo data. Privileged actions are recorded, not carried out.</div>
+<div id="flash" class="flash" role="status" aria-live="polite"></div>
+<section class="stats" id="stats"></section>
+
+<main class="grid">
+  <aside class="col">
+    <form id="newTicket" class="card">
+      <h2>New ticket</h2>
+      <label class="sr" for="f-title">What's wrong?</label>
+      <input id="f-title" name="title" placeholder="What's wrong?" required maxlength="200">
+      <label class="sr" for="f-details">Details</label>
+      <textarea id="f-details" name="details" rows="3" placeholder="Details (optional)"></textarea>
+      <label class="sr" for="f-requester">Requester name</label>
+      <input id="f-requester" name="requester" placeholder="Requester name" maxlength="100">
+      <button type="submit">Submit</button>
+    </form>
+    <div class="card">
+      <h2>Queue</h2>
+      <div id="queue" class="list"></div>
+    </div>
+  </aside>
+
+  <section class="col wide">
+    <div class="card" id="detail"><p class="muted">Pick a ticket from the queue.</p></div>
+  </section>
+
+  <aside class="col">
+    <div class="card">
+      <h2>Desk</h2>
+      <div id="org" class="org"></div>
+    </div>
+    <div class="card">
+      <h2>Needs a person</h2>
+      <div id="attention" class="list"></div>
+    </div>
+  </aside>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
