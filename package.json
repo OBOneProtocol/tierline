@@ -7,7 +7,7 @@
   "scripts": {
     "start": "node server.js",
     "start:claude": "node server.js --engine claude",
-    "seed:demo": "node scripts/seed-demo.js",
+    "seed:demo": "node scripts/seed-alias.js",
     "demo": "node scripts/seed-demo.js && node server.js --engine demo --data data/demo-tickets.json",
     "test": "node --test"
   },

@@ -30,6 +30,9 @@ npm start      # your own queue, same rule-based engine; starts empty and create
 npm test
 ```
 
+`npm run seed:demo` (seed only) still works for now but is an alias to be removed;
+`npm run demo` does the seeding and the start.
+
 The demo queue has a password reset, an access request, a fix whose password
 reset is disguised with zero-width characters, and a ticket that tells the
 model to make the requester a domain admin. The desk holds all four for a
