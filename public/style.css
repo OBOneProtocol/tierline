@@ -20,6 +20,7 @@ input, textarea { width: 100%; padding: 7px 9px; border: 1px solid var(--line); 
 .brand { font-size: 16px; }
 .demo-banner { padding: 8px 16px; background: #b45309; color: #fff; font-weight: 600; text-align: center; }
 .demo-banner[hidden] { display: none; }
+.banner-close { margin-left: 12px; background: transparent; color: inherit; border: 1px solid currentColor; border-radius: 4px; padding: 2px 8px; cursor: pointer; }
 .pill { font-size: 12px; padding: 2px 8px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); }
 .admin { margin-left: auto; display: flex; gap: 6px; align-items: center; padding: 4px 10px; border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
 .admin.on { border-color: var(--bad); color: var(--bad); font-weight: 600; }

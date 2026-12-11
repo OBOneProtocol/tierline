@@ -51,13 +51,15 @@ class Desk extends EventEmitter {
     this.active = {};   // role id -> ticket id while that role is working
     this.demo = false;      // true when the file was written by the demo seed
     this.recovered = null;  // where an unreadable tickets file was moved to
+    this.firstRun = false;  // true when a data file was asked for but doesn't exist yet
     this.load();
     // Tickets that were mid-flight when the app stopped start again on their own.
     if (this.queue.length) setImmediate(() => this.pump());
   }
 
   load() {
-    if (!this.file || !fs.existsSync(this.file)) return;
+    if (!this.file) return;
+    if (!fs.existsSync(this.file)) { this.firstRun = true; return; }
     let data;
     try {
       data = JSON.parse(fs.readFileSync(this.file, 'utf8'));

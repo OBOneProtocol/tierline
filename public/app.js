@@ -125,9 +125,13 @@ async function act(id, action) {
   } catch (e) { flash(e.message, true); }
 }
 
+let emptyDismissed = false;
+$('dismissEmpty').addEventListener('click', () => { emptyDismissed = true; $('emptyBanner').hidden = true; });
+
 function render() {
   $('engine').textContent = `engine: ${state.engine || '?'}`;
   $('demoBanner').hidden = !state.demo;
+  $('emptyBanner').hidden = !state.firstRun || emptyDismissed;
   $('admin').checked = state.admin;
   $('adminWrap').classList.toggle('on', state.admin);
   // Live updates re-render the detail pane; keep what the person was typing and where.

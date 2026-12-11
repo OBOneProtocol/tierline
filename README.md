@@ -25,7 +25,8 @@ Requires Node 22 or later. No dependencies.
 
 ```sh
 npm run demo   # seeds a made-up queue and starts at http://127.0.0.1:4310
-npm start      # your own queue in data/tickets.json, same rule-based engine
+npm start      # your own queue, same rule-based engine; starts empty and creates
+               # data/tickets.json when you file the first ticket
 npm test
 ```
 

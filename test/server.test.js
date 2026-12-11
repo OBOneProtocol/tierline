@@ -170,3 +170,36 @@ test('a demo data file is reported to the page', async t => {
   await settle(app.desk);
   assert.equal(JSON.parse(fs.readFileSync(file, 'utf8')).demo, true, 'the flag survives a save');
 });
+
+test('first run: no data file starts an empty desk with a hint, and the file appears on the first ticket', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tierline-first-'));
+  const file = path.join(dir, 'data', 'tickets.json');
+  const app = createApp({ engine: createDemoEngine({ delayMs: 0 }), file });
+  const port = await listen(app, 0);
+  try {
+    assert.equal(fs.existsSync(file), false);
+    let state = (await request(port, 'GET', '/api/state')).json;
+    assert.deepEqual(state.tickets, []);
+    assert.equal(state.firstRun, true);
+    assert.equal(state.demo, false);
+    assert.equal((await request(port, 'POST', '/api/tickets', { body: { title: 'Mouse stopped working', details: 'USB mouse, no light.', requester: 'Sam' } })).status, 201);
+    assert.equal(fs.existsSync(file), true);
+    state = (await request(port, 'GET', '/api/state')).json;
+    assert.equal(state.firstRun, false);
+  } finally {
+    await app.close();
+  }
+});
+
+test('an existing data file is not a first run', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tierline-notfirst-'));
+  const file = path.join(dir, 'tickets.json');
+  fs.writeFileSync(file, JSON.stringify({ seq: 0, tickets: [] }));
+  const app = createApp({ engine: createDemoEngine({ delayMs: 0 }), file });
+  const port = await listen(app, 0);
+  try {
+    assert.equal((await request(port, 'GET', '/api/state')).json.firstRun, false);
+  } finally {
+    await app.close();
+  }
+});

@@ -76,7 +76,7 @@ function createApp({ engine = createDemoEngine(), file = null } = {}) {
     const url = new URL(req.url, `http://${req.headers.host}`);
     try {
       if (req.method === 'GET' && url.pathname === '/api/state') {
-        return send(res, 200, { engine: engine.name, demo: desk.demo, roles: ROLES, tickets: desk.tickets, stats: desk.stats(), active: desk.active });
+        return send(res, 200, { engine: engine.name, demo: desk.demo, firstRun: desk.firstRun && desk.tickets.length === 0, roles: ROLES, tickets: desk.tickets, stats: desk.stats(), active: desk.active });
       }
       if (req.method === 'GET' && url.pathname === '/api/events') {
         res.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache', Connection: 'keep-alive', ...SAFE_HEADERS });
@@ -157,6 +157,7 @@ if (require.main === module) {
   }
   const app = createApp({ engine: engineFromEnv(env), file });
   if (app.desk.recovered) console.warn(`Could not read ${file}; moved it to ${app.desk.recovered} and started with no tickets.`);
+  if (app.desk.firstRun) console.log('No tickets yet. Run `npm run demo` to try the desk with a made-up queue.');
   listen(app, port).then(p => {
     console.log(`Tierline running at http://127.0.0.1:${p} (engine: ${app.desk.engine.name}${app.desk.demo ? ', demo data' : ''})`);
   }, e => {
