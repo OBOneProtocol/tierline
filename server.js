@@ -50,8 +50,8 @@ function engineFromEnv(env = process.env) {
   return env.TIERLINE_ENGINE === 'claude' ? createClaudeEngine({ bin: env.CLAUDE_BIN || 'claude' }) : createDemoEngine();
 }
 
-function createApp({ engine = createDemoEngine(), file = null } = {}) {
-  const desk = new Desk({ engine, file });
+function createApp({ engine = createDemoEngine(), file = null, lock = false } = {}) {
+  const desk = new Desk({ engine, file, lock });
 
   const clients = new Set();
   function broadcast(type, payload) {
@@ -108,6 +108,7 @@ function createApp({ engine = createDemoEngine(), file = null } = {}) {
   function close() {
     for (const res of clients) res.end();
     clients.clear();
+    desk.unlock();
     return new Promise(resolve => { server.close(resolve); server.closeIdleConnections(); });
   }
 
@@ -155,7 +156,16 @@ if (require.main === module) {
     console.error(e.message);
     process.exit(1);
   }
-  const app = createApp({ engine: engineFromEnv(env), file });
+  let app;
+  try {
+    app = createApp({ engine: engineFromEnv(env), file, lock: true });
+  } catch (e) {
+    console.error(e.message);
+    process.exit(1);
+  }
+  // Release the lock on the way out. Exit handlers must be synchronous.
+  process.on('exit', () => app.desk.unlock());
+  for (const sig of ['SIGINT', 'SIGTERM']) process.on(sig, () => process.exit(0));
   if (app.desk.recovered) console.warn(`Could not read ${file}; moved it to ${app.desk.recovered} and started with no tickets.`);
   if (app.desk.firstRun) console.log('No tickets yet. Run `npm run demo` to try the desk with a made-up queue.');
   listen(app, port).then(p => {

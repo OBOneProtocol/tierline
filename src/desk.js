@@ -5,6 +5,7 @@ const fs = require('fs');
 const path = require('path');
 const { CATEGORIES } = require('./roles');
 const { findPrivilegedStep } = require('./privileged');
+const { acquireLock } = require('./lock');
 
 const STATUS = {
   QUEUED: 'queued', WORKING: 'working', AWAITING_APPROVAL: 'awaiting_approval',
@@ -40,8 +41,10 @@ function describe(note, n) {
 const sameNote = (a, b) => a && b && a.problem === b.problem && a.likelyCause === b.likelyCause && a.requiredChange === b.requiredChange;
 
 class Desk extends EventEmitter {
-  constructor({ engine, file = null }) {
+  constructor({ engine, file = null, lock = false }) {
     super();
+    // Opt-in: the server locks its data file; tests and the seed script reopen files freely.
+    this.unlock = lock && file ? acquireLock(file) : () => {};
     this.engine = engine;
     this.file = file;
     this.tickets = [];
