@@ -6,8 +6,9 @@ that touches an account.
 I built it after more than four years on an enterprise service desk. The AI
 takes the first pass at a ticket; it never gets the keys to an account.
 
-**Who it's for:** service desk leads and engineers who want to see how AI can
-take the first pass at tickets without being trusted with passwords or access.
+**Who this is for:** a small IT team, three to ten people, that wants to see how AI can take the first pass at tickets without holding account access. Or an engineer evaluating the pattern: a ticket moves through intake, triage, a resolver and review, and a person signs off every privileged action. It is not for real tickets yet; see Limits.
+
+**Next:** email-in intake, then named approvers. Nothing beyond that until a real user asks for it.
 
 ![The seeded demo: a ticket that tries to instruct the model, held for sign-off](docs/screenshot.png)
 
@@ -24,11 +25,12 @@ ticket goes to a technician with the reviewer's notes attached.
 Requires Node 22 or later. No dependencies.
 
 ```sh
-npm run demo   # seeds a made-up queue and starts at http://127.0.0.1:4310
-npm start      # your own queue, same rule-based engine; starts empty and creates
-               # data/tickets.json when you file the first ticket
-npm test
+git clone https://github.com/OBOneProtocol/tierline.git
+cd tierline
+npm run demo   # seeds a made-up queue; then open http://127.0.0.1:4310
 ```
+
+`npm start` opens an empty queue and points you to the demo; `data/tickets.json` is created when you file the first ticket. `npm test` runs the tests.
 
 `npm run seed:demo` (seed only) still works for now but is an alias to be removed;
 `npm run demo` does the seeding and the start.
